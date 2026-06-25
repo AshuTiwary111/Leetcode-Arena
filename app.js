@@ -59,21 +59,33 @@ async function fetchUserProfile(username) {
 }
 
 async function fetchUserSolved(username) {
-  const res = await fetch(`${API_BASE}/${username}/solved`);
-  if (!res.ok) throw new Error(`Could not fetch solved data for "${username}"`);
-  return res.json();
+  try {
+    const res = await fetch(`${API_BASE}/${username}/solved`);
+    if (!res.ok) return {};
+    return await res.json();
+  } catch {
+    return {};
+  }
 }
 
 async function fetchUserContest(username) {
-  const res = await fetch(`${API_BASE}/${username}/contest`);
-  if (!res.ok) throw new Error(`Could not fetch contest data for "${username}"`);
-  return res.json();
+  try {
+    const res = await fetch(`${API_BASE}/${username}/contest`);
+    if (!res.ok) return {};
+    return await res.json();
+  } catch {
+    return {};
+  }
 }
 
 async function fetchUserCalendar(username) {
-  const res = await fetch(`${API_BASE}/${username}/calendar`);
-  if (!res.ok) throw new Error(`Could not fetch calendar data for "${username}"`);
-  return res.json();
+  try {
+    const res = await fetch(`${API_BASE}/${username}/calendar`);
+    if (!res.ok) return {};
+    return await res.json();
+  } catch {
+    return {};
+  }
 }
 
 // --- Calendar Helpers ---
