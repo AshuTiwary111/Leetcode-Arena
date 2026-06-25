@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode 1v1 Arena — Battle Your Friend</title>
+  <meta name="description" content="Track and compare LeetCode progress with your friend in a real-time 1v1 arena. See who solves more problems, climbs higher in contests, and dominates the leaderboard.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--left"></div>
+  <div class="bg-glow bg-glow--right"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__logo">
+      <div class="header__logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="header__logo-text">
+        <span class="header__title">LEETCODE</span>
+        <span class="header__subtitle">1v1 ARENA</span>
+      </div>
+    </div>
+    <div class="header__actions">
+      <button class="btn btn--ghost" id="btn-refresh" title="Refresh Data">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span>Refresh</span>
+      </button>
+      <div class="header__live-badge" id="live-badge">
+        <span class="header__live-dot"></span>
+        <span>LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Username Entry Screen -->
+  <section class="entry-screen" id="entry-screen">
+    <div class="entry-screen__content">
+      <div class="entry-screen__badge">⚔️ ENTER THE ARENA</div>
+      <h1 class="entry-screen__title">
+        <span class="text-gradient">LeetCode</span> 1v1 Arena
+      </h1>
+      <p class="entry-screen__desc">Enter both LeetCode usernames to begin the battle. Track problems solved, contest ratings, and see who dominates in real-time.</p>
+      
+      <div class="entry-screen__form">
+        <div class="entry-screen__players">
+          <div class="entry-screen__player entry-screen__player--p1">
+            <div class="entry-screen__player-label">
+              <span class="entry-screen__player-icon">🔴</span>
+              PLAYER 1
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="input-player1" class="input" placeholder="Enter LeetCode username" autocomplete="off" spellcheck="false">
+              <div class="input-glow input-glow--p1"></div>
+            </div>
+          </div>
+
+          <div class="entry-screen__vs">
+            <span>VS</span>
+          </div>
+
+          <div class="entry-screen__player entry-screen__player--p2">
+            <div class="entry-screen__player-label">
+              <span class="entry-screen__player-icon">🔵</span>
+              PLAYER 2
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="input-player2" class="input" placeholder="Enter LeetCode username" autocomplete="off" spellcheck="false">
+              <div class="input-glow input-glow--p2"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--lg" id="btn-battle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>START BATTLE</span>
+        </button>
+
+        <p class="entry-screen__hint" id="entry-error"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Arena Screen -->
+  <main class="arena" id="arena-screen" style="display: none;">
+    
+    <!-- Score Header -->
+    <section class="score-header" id="score-header">
+      <div class="score-header__player score-header__player--p1">
+        <img class="score-header__avatar" id="p1-avatar" src="" alt="Player 1 Avatar">
+        <div class="score-header__info">
+          <h2 class="score-header__name" id="p1-name">Player 1</h2>
+          <span class="score-header__username" id="p1-username">@player1</span>
+        </div>
+        <div class="score-header__score" id="p1-total-score">0</div>
+      </div>
+
+      <div class="score-header__center">
+        <div class="score-header__vs-badge">VS</div>
+        <div class="score-header__status" id="battle-status">BATTLE IN PROGRESS</div>
+      </div>
+
+      <div class="score-header__player score-header__player--p2">
+        <div class="score-header__score" id="p2-total-score">0</div>
+        <div class="score-header__info" style="text-align:right;">
+          <h2 class="score-header__name" id="p2-name">Player 2</h2>
+          <span class="score-header__username" id="p2-username">@player2</span>
+        </div>
+        <img class="score-header__avatar" id="p2-avatar" src="" alt="Player 2 Avatar">
+      </div>
+    </section>
+
+    <!-- Battle Categories -->
+    <section class="battle-grid" id="battle-grid">
+
+      <!-- Total Solved Card -->
+      <div class="battle-card" id="card-total-solved">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">🏆</div>
+          <h3 class="battle-card__title">Total Solved</h3>
+          <div class="battle-card__winner-badge" id="total-solved-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-total-solved">—</span>
+            <span class="battle-card__stat-label">problems</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-total-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-total-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-total-solved">—</span>
+            <span class="battle-card__stat-label">problems</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Done Today Card -->
+      <div class="battle-card battle-card--wide battle-card--today" id="card-today">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">📅</div>
+          <h3 class="battle-card__title">Done Today</h3>
+          <div class="battle-card__today-date" id="today-date"></div>
+          <div class="battle-card__winner-badge" id="today-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-today">—</span>
+            <span class="battle-card__stat-label">submissions</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-today-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-today-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-today">—</span>
+            <span class="battle-card__stat-label">submissions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Streak Card -->
+      <div class="battle-card battle-card--wide battle-card--streak" id="card-streak">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">🔥</div>
+          <h3 class="battle-card__title">Current Streak</h3>
+          <div class="battle-card__winner-badge" id="streak-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-streak">—</span>
+            <span class="battle-card__stat-label">days</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-streak-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-streak-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-streak">—</span>
+            <span class="battle-card__stat-label">days</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Easy Solved Card -->
+      <div class="battle-card battle-card--easy" id="card-easy">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">🟢</div>
+          <h3 class="battle-card__title">Easy</h3>
+          <div class="battle-card__winner-badge" id="easy-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-easy">—</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-easy-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-easy-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-easy">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medium Solved Card -->
+      <div class="battle-card battle-card--medium" id="card-medium">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">🟡</div>
+          <h3 class="battle-card__title">Medium</h3>
+          <div class="battle-card__winner-badge" id="medium-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-medium">—</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-medium-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-medium-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-medium">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hard Solved Card -->
+      <div class="battle-card battle-card--hard" id="card-hard">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">🔴</div>
+          <h3 class="battle-card__title">Hard</h3>
+          <div class="battle-card__winner-badge" id="hard-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-hard">—</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-hard-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-hard-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-hard">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contest Rating Card -->
+      <div class="battle-card battle-card--wide" id="card-contest">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">⚡</div>
+          <h3 class="battle-card__title">Contest Rating</h3>
+          <div class="battle-card__winner-badge" id="contest-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-contest-rating">—</span>
+            <span class="battle-card__stat-label">rating</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-contest-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-contest-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-contest-rating">—</span>
+            <span class="battle-card__stat-label">rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Ranking Card -->
+      <div class="battle-card battle-card--wide" id="card-ranking">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">🌍</div>
+          <h3 class="battle-card__title">Global Ranking</h3>
+          <div class="battle-card__winner-badge" id="ranking-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-ranking">—</span>
+            <span class="battle-card__stat-label">rank</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-ranking-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-ranking-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-ranking">—</span>
+            <span class="battle-card__stat-label">rank</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contests Attended Card -->
+      <div class="battle-card" id="card-contests-attended">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">🎯</div>
+          <h3 class="battle-card__title">Contests Attended</h3>
+          <div class="battle-card__winner-badge" id="attended-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-attended">—</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-attended-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-attended-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-attended">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reputation Card -->
+      <div class="battle-card" id="card-reputation">
+        <div class="battle-card__header">
+          <div class="battle-card__icon">⭐</div>
+          <h3 class="battle-card__title">Reputation</h3>
+          <div class="battle-card__winner-badge" id="reputation-winner"></div>
+        </div>
+        <div class="battle-card__versus">
+          <div class="battle-card__stat battle-card__stat--p1">
+            <span class="battle-card__stat-value" id="p1-reputation">—</span>
+          </div>
+          <div class="battle-card__divider">
+            <div class="battle-card__bar-wrapper">
+              <div class="battle-card__bar battle-card__bar--p1" id="bar-rep-p1" style="width:50%"></div>
+              <div class="battle-card__bar battle-card__bar--p2" id="bar-rep-p2" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="battle-card__stat battle-card__stat--p2">
+            <span class="battle-card__stat-value" id="p2-reputation">—</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Overall Winner Banner -->
+    <section class="winner-banner" id="winner-banner" style="display:none;">
+      <div class="winner-banner__content">
+        <div class="winner-banner__crown">👑</div>
+        <h2 class="winner-banner__title" id="winner-title">WINNER</h2>
+        <p class="winner-banner__subtitle" id="winner-subtitle">Dominates the arena!</p>
+        <div class="winner-banner__score" id="winner-score-detail"></div>
+      </div>
+    </section>
+
+    <!-- Auto-refresh Timer -->
+    <section class="refresh-bar">
+      <div class="refresh-bar__inner">
+        <span class="refresh-bar__text">Auto-refreshes every <strong>60s</strong></span>
+        <div class="refresh-bar__timer">
+          <div class="refresh-bar__progress" id="refresh-progress"></div>
+        </div>
+        <span class="refresh-bar__countdown" id="countdown">60s</span>
+        <button class="btn btn--sm btn--ghost" id="btn-change-players">Change Players</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay" style="display:none;">
+    <div class="loading-spinner">
+      <div class="loading-spinner__ring"></div>
+      <div class="loading-spinner__ring"></div>
+      <div class="loading-spinner__ring"></div>
+    </div>
+    <p class="loading-text">Fetching battle data...</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
